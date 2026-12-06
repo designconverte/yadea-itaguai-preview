@@ -42,11 +42,11 @@ window.YADEA_CONFIG = {
     // Como no formulário da loja (lá, em caixa alta); aqui em caixa normal.
     razaoSocial: 'Real Eletric Mobilidade Eletrica Urbana LTDA',
     cnpj: '65.409.684/0003-97',
-    /* A loja ainda não mandou a assinatura local (logo com o nome da loja), e
-       o styleguide proíbe recriá-la em texto: por ora, o logo YADEA do
-       styleguide, sem a linha da loja (README, pendências). */
-    logoNegativo: 'assets/img/brand/logo-yadea-negativo.svg',
-    logoPositivo: 'assets/img/brand/logo-yadea-positivo.svg',
+    /* Assinatura local (styleguide: "nunca redesenhar nem recriar em texto"):
+       SVGs enviados pelo usuário em 06/12/2026 (docs/materiais do projeto:
+       itaguai_w = negativo, itaguai_b = positivo). */
+    logoNegativo: 'assets/img/brand/logo-itaguai-negativo.svg',
+    logoPositivo: 'assets/img/brand/logo-itaguai-positivo.svg',
   },
 
   /* Vendas e assistência: o mesmo número no formulário da loja.
