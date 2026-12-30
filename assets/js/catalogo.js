@@ -144,7 +144,17 @@ const CARREGADOR = 'Bivolt automático, 110 V e 220 V';
    `node tools/campanha.js <evento>` (não editar à mão a linha dele): o
    comando copia nome e data do evento, sobe o ?v= e roda o build. Ano que
    vem: trocar o `ate` de cada evento aqui e rodar o comando. */
-window.YADEA_PAGAMENTO = { aVista: 'PIX' };
+/* PREÇOS DE ITAGUAÍ: tabela de 2027 da loja (vale a partir de 01/01/2027;
+   o usuário passou os valores em 30/12/2026 e mandou aplicar já, porque o
+   site só entra no ar em janeiro). Até aqui a loja estava com os preços de
+   SP. Tabela "à vista" sem dizer a forma: o rótulo fica só "À vista"
+   (`aVista` vazio), como em Recreio e Botafogo. DT3 9.900, GB60 7.900,
+   M6-H 10.900, GFX6 12.900, Owin 11.990. Sem parcela: a tabela não traz (as
+   21x eram as de SP). A GFX6 sem "a partir de": a loja de Itaguaí não pediu.
+   A Keeness não está na tabela: sem preço (o card e a página dela mandam ao
+   WhatsApp). Sem `promo`: a loja não deu preço de campanha, então ligar um
+   evento não muda preço nenhum. */
+window.YADEA_PAGAMENTO = { aVista: '' };
 window.YADEA_EVENTOS = {
   'black-november': {
     nome: 'Black November', ate: '2026-11-30',
@@ -158,7 +168,6 @@ window.YADEA_EVENTOS = {
   },
 };
 window.YADEA_CAMPANHA = { evento: 'christmas-sale', nome: 'Christmas Sale', ativa: false, ate: '2026-12-28' };
-const PARCELA_21X = (parcela, extra = {}) => ({ vezes: 21, parcela, juros: true, ...extra });
 
 /* Ordem da vitrine (styleguide, seção 07). */
 window.YADEA_ORDEM = ['owin', 'dt3', 'm6-h', 'gfx6', 'keeness', 'gb60'];
@@ -184,7 +193,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/owin-card.webp',
     alt: 'Scooter elétrica YADEA Owin cinza com banco vinho',
-    preco: { valor: 13900, promo: 9900, parcelas: PARCELA_21X(776.43, { cartoes: 'Visa ou Mastercard' }) },
+    preco: { valor: 11990 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -230,7 +239,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/dt3-card.webp',
     alt: 'Scooter elétrica YADEA DT3 branca com baú traseiro',
-    preco: { valor: 9900, promo: 7900, parcelas: PARCELA_21X(553) },
+    preco: { valor: 9900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -268,7 +277,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/m6-h-card.webp',
     alt: 'Scooter elétrica YADEA M6-H creme com banco marrom',
-    preco: { valor: 10900, promo: 9900, parcelas: PARCELA_21X(608.85) },
+    preco: { valor: 10900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h', nota: 'Dois modos: 25 e 32 km/h.' },
       potencia: { valor: 1000, unidade: 'W', nota: 'Motor no cubo.' },
@@ -309,7 +318,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gfx6-card.webp',
     alt: 'Scooter elétrica YADEA GFX6 laranja e branca',
-    preco: { valor: 12900, parcelas: PARCELA_21X(720.57) },
+    preco: { valor: 12900 },
     specs: {
       // A versão em inglês do mesmo site diz 30 km/h; vale a em português (e o site atual).
       velocidade: { valor: 32, unidade: 'km/h' },
@@ -355,7 +364,7 @@ const MODELOS = [
     classificacao: 'motocicleta',
     foto: 'assets/img/models/keeness-card.webp',
     alt: 'Moto elétrica YADEA Keeness cinza com detalhes verde-petróleo',
-    preco: { valor: 28900 },
+    // Sem preço: a Keeness não está na tabela do Rio (08/12/2026); nem na de Itaguaí (30/12/2026).
     /* POTÊNCIA: o site atual dizia 7000 W; o fabricante (yadea.com.br,
        06/11/2026) diz 5500 W nominal e 11000 W de pico. Vale o fabricante:
        anunciar potência acima da oficial é risco ao consumidor. A loja
@@ -398,7 +407,7 @@ const MODELOS = [
     classificacao: 'autopropelido',
     foto: 'assets/img/models/gb60-card.webp',
     alt: 'Scooter elétrica YADEA GB60 preta com quadro dourado e cesta dianteira',
-    preco: { valor: 7900, promo: 6900, parcelas: PARCELA_21X(441.28) },
+    preco: { valor: 7900 },
     specs: {
       velocidade: { valor: 32, unidade: 'km/h' },
       potencia: { valor: 800, unidade: 'W', nota: 'Motor no cubo.' },
